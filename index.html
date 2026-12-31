@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.sharepoint.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://login.microsoftonline.com">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="包貨錄影">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#14171a">
+<title>包貨錄影</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="ship" data-state="off">
+<header>
+  <div class="modes" role="group" aria-label="錄影類別">
+    <button id="mode-ship" aria-pressed="true">出貨</button>
+    <button id="mode-return" aria-pressed="false">退貨</button>
+  </div>
+  <button id="queue" class="chip">讀取中</button>
+</header>
+
+<div id="banner" role="alert" hidden><span id="banner-text"></span><button id="banner-action" hidden></button></div>
+
+<main>
+  <div id="stage">
+    <video id="camera" playsinline muted></video>
+    <canvas id="view" width="1920" height="1080"></canvas>
+    <div id="scanbox"><i id="progress"></i></div>
+  </div>
+  <section id="welcome">
+    <h1>包貨錄影</h1>
+    <p id="account">讀取中</p>
+    <button id="login" hidden>登入 OneDrive</button>
+    <button id="begin" class="primary">開啟相機</button>
+  </section>
+</main>
+
+<footer>
+  <div id="status" aria-live="polite">
+    <strong id="headline">尚未開始</strong>
+    <span id="hint"></span>
+  </div>
+  <div class="actions">
+    <button id="manual">手動輸入</button>
+    <button id="original" hidden>原寄件編號</button>
+    <button id="again" hidden>重錄這張</button>
+    <button id="stop" hidden>結束</button>
+  </div>
+</footer>
+
+<dialog id="entry">
+  <form method="dialog">
+    <label for="entry-code" id="entry-label">寄件編號</label>
+    <input id="entry-code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done">
+    <p id="entry-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="entry-cancel">取消</button>
+      <button type="submit" class="primary" id="entry-ok">確定</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="list">
+  <h2>最近的影片</h2>
+  <p id="list-account"></p>
+  <ul id="clips"></ul>
+  <div class="actions">
+    <button id="list-login">登入 OneDrive</button>
+    <button id="retry">立即上傳</button>
+    <button id="list-close" class="primary">關閉</button>
+  </div>
+</dialog>
+
+<script src="vendor/msal-browser.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
